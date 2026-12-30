@@ -105,10 +105,8 @@ export default function BrandModelsPage() {
 
   // Extract slug from URL for static export compatibility
   useEffect(() => {
-    if (!router.isReady) return
-
     // Try router.query first (works in dev and SSR)
-    let slug = router.query.slug
+    let slug = router.query?.slug
     if (!slug) {
       // Fallback: extract from window.location.pathname for static exports
       if (typeof window !== 'undefined' && window.location && window.location.pathname) {
@@ -116,8 +114,10 @@ export default function BrandModelsPage() {
         slug = pathParts[pathParts.length - 1]
       }
     }
-    setBrand(brandData[slug])
-  }, [router.isReady, router.query.slug, router.pathname])
+    if (slug) {
+      setBrand(brandData[slug])
+    }
+  }, [router.query?.slug, router.pathname])
 
   if (!brand) {
     return (
