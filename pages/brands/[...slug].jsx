@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { IndianCarsData } from '../../src/data/cars'
 
 const CarViewer = dynamic(() => import('../../src/components/CarViewer'), { ssr: false })
 
@@ -18,7 +17,9 @@ const brandData = {
       { id: 'mahindra-bolero', name: 'Bolero Neo', image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80', price: '₹9.63 - 11.50 Lakh', engine: '1.5L mHawk Diesel', mileage: '17.3 kmpl', power: '100 bhp', torque: '260 Nm', transmission: 'Manual', fuelType: 'Diesel', color: 'Highway Red', category: 'Indian' },
       { id: 'mahindra-xuv300', name: 'XUV300', image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80', price: '₹8.41 - 14.07 Lakh', engine: '1.2L Turbo Petrol', mileage: '18.2 kmpl', power: '110 bhp', torque: '200 Nm', transmission: 'AMT / Manual', fuelType: 'Petrol', color: 'Aqua Marine', category: 'Indian' },
     ],
-    color: '#DC2626'
+    color: '#DC2626',
+    gradient: 'from-red-900 via-red-600 to-black',
+    accent: 'rgba(220, 38, 38, 0.3)',
   },
   'honda': {
     name: 'Honda',
@@ -29,7 +30,9 @@ const brandData = {
       { id: 'honda-jazz', name: 'Jazz', image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80', price: '₹7.65 - 9.95 Lakh', engine: '1.2L i-VTEC Petrol', mileage: '16.6 kmpl', power: '90 bhp', torque: '110 Nm', transmission: 'CVT / Manual', fuelType: 'Petrol', color: 'Meteoroid Grey', category: 'Indian' },
       { id: 'honda-wrv', name: 'WR-V', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80', price: '₹9.10 - 12.30 Lakh', engine: '1.2L i-VTEC Petrol', mileage: '16.5 kmpl', power: '90 bhp', torque: '110 Nm', transmission: 'Manual', fuelType: 'Petrol', color: 'Platinum White Pearl', category: 'Indian' },
     ],
-    color: '#EF4444'
+    color: '#EF4444',
+    gradient: 'from-red-700 via-orange-600 to-black',
+    accent: 'rgba(239, 68, 68, 0.3)',
   },
   'maruti-suzuki': {
     name: 'Maruti Suzuki',
@@ -40,7 +43,9 @@ const brandData = {
       { id: 'suzuki-grand-vitara', name: 'Grand Vitara', image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80', price: '₹10.70 - 19.95 Lakh', engine: '1.5L K15C Hybrid', mileage: '27.97 kmpl', power: '115 bhp', torque: '138 Nm', transmission: 'e-CVT / Manual', fuelType: 'Hybrid', color: 'Splendid Silver', category: 'Indian' },
       { id: 'suzuki-ertiga', name: 'Ertiga', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80', price: '₹8.64 - 13.08 Lakh', engine: '1.5L K15C DualJet', mileage: '20.51 kmpl', power: '102 bhp', torque: '137 Nm', transmission: 'Automatic / Manual', fuelType: 'Petrol', color: 'Pearl Arctic White', category: 'Indian' },
     ],
-    color: '#2563EB'
+    color: '#2563EB',
+    gradient: 'from-blue-900 via-blue-600 to-black',
+    accent: 'rgba(37, 99, 235, 0.3)',
   },
   'land-rover': {
     name: 'Land Rover',
@@ -51,7 +56,9 @@ const brandData = {
       { id: 'discovery-sport', name: 'Discovery Sport', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80', price: '₹71.40 - 78.20 Lakh', engine: '2.0L Turbo Diesel', mileage: '14.2 kmpl', power: '187 bhp', torque: '430 Nm', transmission: 'Automatic', fuelType: 'Diesel', color: 'Firenze Red', category: 'Premium' },
       { id: 'defender', name: 'Defender 110', image: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1200&q=80', price: '₹97.40 - 1.18 Crore', engine: '2.0L / 3.0L Turbo', mileage: '12.8 kmpl', power: '300 bhp', torque: '400 Nm', transmission: 'Automatic', fuelType: 'Diesel / Petrol', color: 'Gondwana Stone', category: 'Premium' },
     ],
-    color: '#475569'
+    color: '#475569',
+    gradient: 'from-slate-700 via-slate-500 to-black',
+    accent: 'rgba(71, 85, 105, 0.4)',
   },
   'toyota': {
     name: 'Toyota',
@@ -62,7 +69,9 @@ const brandData = {
       { id: 'toyota-camry', name: 'Camry Hybrid', image: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1200&q=80', price: '₹46.17 Lakh', engine: '2.5L Hybrid', mileage: '19.16 kmpl', power: '215 bhp', torque: '221 Nm', transmission: 'e-CVT', fuelType: 'Hybrid', color: 'Platinum White Pearl', category: 'Premium' },
       { id: 'toyota-glanza', name: 'Glanza', image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80', price: '₹6.81 - 9.92 Lakh', engine: '1.2L K12N DualJet', mileage: '22.94 kmpl', power: '90 bhp', torque: '113 Nm', transmission: 'AMT / Manual', fuelType: 'Petrol', color: 'Enticing Silver', category: 'Premium' },
     ],
-    color: '#D97706'
+    color: '#D97706',
+    gradient: 'from-amber-800 via-amber-600 to-black',
+    accent: 'rgba(217, 119, 6, 0.3)',
   },
   'bmw': {
     name: 'BMW',
@@ -73,7 +82,9 @@ const brandData = {
       { id: 'bmw-x1', name: 'X1', image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80', price: '₹45.90 - 48.90 Lakh', engine: '2.0L Turbo', mileage: '14.8 kmpl', power: '189 bhp', torque: '280 Nm', transmission: 'Steptronic Sport', fuelType: 'Diesel / Petrol', color: 'Alpine White', category: 'Luxury' },
       { id: 'bmw-3series', name: '3 Series', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80', price: '₹46.90 - 53.50 Lakh', engine: '2.0L Turbo', mileage: '15.2 kmpl', power: '255 bhp', torque: '400 Nm', transmission: 'Steptronic Sport', fuelType: 'Petrol', color: 'Portimao Blue', category: 'Luxury' },
     ],
-    color: '#1D4ED8'
+    color: '#1D4ED8',
+    gradient: 'from-blue-950 via-blue-700 to-black',
+    accent: 'rgba(29, 78, 216, 0.4)',
   },
   'audi': {
     name: 'Audi',
@@ -84,7 +95,9 @@ const brandData = {
       { id: 'audi-q3', name: 'Q3', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80', price: '₹44.89 - 50.34 Lakh', engine: '2.0L TFSI', mileage: '14.2 kmpl', power: '188 bhp', torque: '320 Nm', transmission: 'S tronic', fuelType: 'Petrol', color: 'Pulse Orange', category: 'Luxury' },
       { id: 'audi-a6', name: 'A6', image: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1200&q=80', price: '₹65.41 - 71.41 Lakh', engine: '2.0L TFSI', mileage: '14.1 kmpl', power: '241 bhp', torque: '370 Nm', transmission: 'S tronic', fuelType: 'Petrol', color: 'Floret Silver', category: 'Luxury' },
     ],
-    color: '#0284C7'
+    color: '#0284C7',
+    gradient: 'from-sky-900 via-sky-600 to-black',
+    accent: 'rgba(2, 132, 199, 0.4)',
   },
   'mercedes-benz': {
     name: 'Mercedes-Benz',
@@ -95,36 +108,35 @@ const brandData = {
       { id: 'mercedes-gla', name: 'GLA', image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80', price: '₹48.50 - 52.50 Lakh', engine: '2.0L Turbo', mileage: '14.5 kmpl', power: '221 bhp', torque: '350 Nm', transmission: '8G-DCT', fuelType: 'Petrol', color: 'Polar White', category: 'Luxury' },
       { id: 'mercedes-eclass', name: 'E-Class', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80', price: '₹72.50 - 81.50 Lakh', engine: '2.0L Turbo', mileage: '13.5 kmpl', power: '255 bhp', torque: '400 Nm', transmission: '9G-TRONIC', fuelType: 'Petrol', color: 'Hyacinth Red', category: 'Luxury' },
     ],
-    color: '#1E293B'
+    color: '#1E293B',
+    gradient: 'from-slate-900 via-slate-700 to-black',
+    accent: 'rgba(30, 41, 59, 0.5)',
   },
 }
 
-export default function BrandModelsPage() {
-  const router = useRouter()
+export default function BrandModelsPage({ slug }) {
   const [brand, setBrand] = useState(null)
+  const router = useRouter()
 
-  // Extract slug from URL for static export compatibility
   useEffect(() => {
-    // Try router.query first (works in dev and SSR)
-    let slug = router.query?.slug
-    if (!slug) {
-      // Fallback: extract from window.location.pathname for static exports
-      if (typeof window !== 'undefined' && window.location && window.location.pathname) {
-        const pathParts = window.location.pathname.split('/').filter(Boolean)
-        slug = pathParts[pathParts.length - 1]
+    const slugValue = slug || router.query.slug
+    if (slugValue && brandData[slugValue]) {
+      setBrand(brandData[slugValue])
+    } else if (typeof window !== 'undefined') {
+      const pathParts = window.location.pathname.split('/').filter(Boolean)
+      const pathSlug = pathParts[pathParts.length - 1]
+      if (pathSlug && brandData[pathSlug]) {
+        setBrand(brandData[pathSlug])
       }
     }
-    if (slug) {
-      setBrand(brandData[slug])
-    }
-  }, [router.query?.slug, router.pathname])
+  }, [slug, router.query.slug])
 
   if (!brand) {
     return (
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-gray-400">Loading brand...</p>
+          <p className="text-gray-400 font-mono text-sm">Loading {brand?.name || 'brand'}...</p>
         </div>
       </div>
     )
@@ -139,7 +151,6 @@ export default function BrandModelsPage() {
   const currentModel = brand.models[currentIndex]
 
   useEffect(() => {
-    // Trigger entrance animation on mount and model change
     setAnimating(true)
     setDirection(1)
     const timer = setTimeout(() => {
@@ -168,15 +179,23 @@ export default function BrandModelsPage() {
     }, 400)
   }
 
+  const brandGradient = `linear-gradient(to bottom right, ${brand.gradient.replace('from-', '').replace('via-', '').replace('to-', '')})`
+  const accentColor = brand.accent
+
   return (
     <div className="min-h-screen bg-black text-white relative overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-black to-slate-900" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(148,163,184,0.15)_0%,_transparent_70%)]" />
-      <div
-        className="absolute inset-0 bg-[linear-gradient(90deg,_transparent_0%,_rgba(59,130,246,0.05)_50%,_transparent_100%)]"
-        style={{ transform: `translateX(${animating ? (direction > 0 ? '100%' : '-100%') : '0'}px)` }}
-      />
+      {/* Animated 3D Background with brand colors */}
+      <div className="absolute inset-0" style={{ background: brand.gradient }} />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--accent)_0%,_transparent_70%)]" style={{ '--accent': accentColor }} />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,_transparent_0%,_rgba(255,255,255,0.02)_50%,_transparent_100%)]" style={{ transform: `translateX(${animating ? (direction > 0 ? '100%' : '-100%') : '0'}px)` }} />
+      <div className="absolute inset-0 bg-[conic-gradient(from_0deg_at_50%_50%,_transparent_0%,_var(--accent)_50%,_transparent_100%)]" style={{ '--accent': accentColor, opacity: 0.05, animation: 'rotate 20s linear infinite' }} />
+
+      <style jsx global>{`
+        @keyframes rotate {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
 
       <main className="relative z-10 min-h-screen flex flex-col px-6 py-8">
         {/* Header */}
@@ -211,8 +230,8 @@ export default function BrandModelsPage() {
                 : 'translate-x-0 opacity-100 scale-100'
             }`}
           >
-            {/* Car Content */}
-            <div className="absolute inset-0 flex items-center justify-center p-4">
+            {/* 3D Space Background for the car */}
+            <div className="absolute inset-0 flex items-center justify-center p-4" style={{ background: `radial-gradient(ellipse at center, ${accentColor} 0%, transparent 70%)` }}>
               {viewMode === '3d' ? (
                 <CarViewer
                   car={{
@@ -224,6 +243,8 @@ export default function BrandModelsPage() {
                       transmission: currentModel.transmission,
                       fuelType: currentModel.fuelType,
                     },
+                    brandColor: brand.color,
+                    brandAccent: accentColor,
                   }}
                   onClose={() => {}}
                 />
@@ -249,7 +270,7 @@ export default function BrandModelsPage() {
                   {currentModel.category} Series
                 </span>
                 <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-white">
-                  {brand.name} <span className="text-blue-400">{currentModel.name}</span>
+                  {brand.name} <span style={{ color: brand.color }}>{currentModel.name}</span>
                 </h2>
               </div>
 
@@ -291,7 +312,7 @@ export default function BrandModelsPage() {
             </div>
 
             {/* Specs HUD Overlay */}
-            <div className="absolute bottom-6 left-6 right-6 bg-black/80 backdrop-blur-2xl rounded-2xl border border-white/20 p-6 z-30 shadow-2xl">
+            <div className="absolute bottom-6 left-6 right-6 bg-black/80 backdrop-blur-2xl rounded-2xl border border-white/20 p-6 z-30 shadow-2xl" style={{ borderColor: `rgba(255,255,255,0.2)`, boxShadow: `0 25px 50px -12px ${accentColor}` }}>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 items-center">
                 <div>
                   <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Price Range</p>
@@ -299,7 +320,7 @@ export default function BrandModelsPage() {
                 </div>
                 <div>
                   <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Engine Specs</p>
-                  <p className="text-base font-bold text-blue-400">{currentModel.engine}</p>
+                  <p className="text-base font-bold" style={{ color: brand.color }}>{currentModel.engine}</p>
                 </div>
                 <div>
                   <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Mileage</p>
@@ -349,7 +370,7 @@ export default function BrandModelsPage() {
                 currentIndex === idx
                   ? 'bg-gradient-to-r from-gray-200 to-gray-400 text-black shadow-lg scale-105'
                   : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white border border-white/10'
-              }`}
+              }`} style={currentIndex === idx ? { borderColor: brand.color } : {}}
             >
               {model.name}
             </button>
@@ -358,4 +379,32 @@ export default function BrandModelsPage() {
       </main>
     </div>
   )
+}
+
+export async function getStaticPaths() {
+  const brandSlugs = [
+    'mahindra', 'honda', 'maruti-suzuki', 'land-rover',
+    'toyota', 'bmw', 'audi', 'mercedes-benz'
+  ]
+
+  return {
+    paths: brandSlugs.map(slug => ({ params: { slug: [slug] } })),
+    fallback: false
+  }
+}
+
+export async function getStaticProps({ params }) {
+  const slug = params.slug?.[0]
+  const brand = brandData[slug]
+
+  if (!brand) {
+    return { notFound: true }
+  }
+
+  return {
+    props: {
+      slug,
+      brand
+    }
+  }
 }
