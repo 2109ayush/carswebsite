@@ -116,7 +116,7 @@ export default function BrandModelsPage() {
   }
 
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [viewMode, setViewMode] = useState<'3d' | 'photo'>('3d')
+  const [viewMode, setViewMode] = useState('3d')
   const [explode, setExplode] = useState(0)
   const [animating, setAnimating] = useState(false)
   const [direction, setDirection] = useState(1)
