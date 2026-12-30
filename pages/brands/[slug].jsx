@@ -101,15 +101,30 @@ const brandData = {
 
 export default function BrandModelsPage() {
   const router = useRouter()
-  const { slug } = router.query
+  const [brand, setBrand] = useState(null)
 
-  const brand = brandData[slug]
-  if (!brand || router.isFallback) {
+  // Extract slug from URL for static export compatibility
+  useEffect(() => {
+    if (!router.isReady) return
+
+    // Try router.query first (works in dev and SSR)
+    let slug = router.query.slug
+    if (!slug) {
+      // Fallback: extract from window.location.pathname for static exports
+      if (typeof window !== 'undefined' && window.location && window.location.pathname) {
+        const pathParts = window.location.pathname.split('/').filter(Boolean)
+        slug = pathParts[pathParts.length - 1]
+      }
+    }
+    setBrand(brandData[slug])
+  }, [router.isReady, router.query.slug, router.pathname])
+
+  if (!brand) {
     return (
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-gray-400">Loading {slug}...</p>
+          <p className="text-gray-400">Loading brand...</p>
         </div>
       </div>
     )
