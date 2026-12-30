@@ -1,293 +1,251 @@
 'use client'
 
 import * as THREE from 'three'
-import { useRef } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Html, OrbitControls, Stage, Environment, ContactShadows, CameraShake } from '@react-three/drei'
+import { useRef, useState } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { Html, OrbitControls, Environment, ContactShadows, CameraShake } from '@react-three/drei'
 
-const CarModel = ({ car }) => {
+const CarModel = ({ car, explode }) => {
   const group = useRef(null)
 
-  // Since we don't have actual GLTF models, we'll create procedural geometry
-  return (
-    <group ref={group}>
-      {/* Car Body */}
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={new THREE.BoxGeometry(4, 1.2, 2)}
-        material={new THREE.MeshStandardMaterial({
-          color: car.make === 'Mahindra' ? '#C00000' :
-                 car.make === 'Honda' ? '#E30613' :
-                 car.make === 'Maruti Suzuki' ? '#8B7355' :
-                 car.make === 'Land Rover' ? '#6B7A8D' :
-                 car.make === 'Toyota' ? '#5D4E37' :
-                 car.make === 'BMW' ? '#1E3A8A' :
-                 car.make === 'Audi' ? '#0F3460' : '#0D1B2A',
-          metalness: 0.8,
-          roughness: 0.2,
-        })}
-        position={[0, 0.6, 0]}
-      />
-      {/* Car Roof */}
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={new THREE.BoxGeometry(2.5, 0.8, 1.6)}
-        material={new THREE.MeshStandardMaterial({
-          color: car.make === 'Mahindra' ? '#C00000' :
-                 car.make === 'Honda' ? '#E30613' :
-                 car.make === 'Maruti Suzuki' ? '#8B7355' :
-                 car.make === 'Land Rover' ? '#6B7A8D' :
-                 car.make === 'Toyota' ? '#5D4E37' :
-                 car.make === 'BMW' ? '#1E3A8A' :
-                 car.make === 'Audi' ? '#0F3460' : '#0D1B2A',
-          metalness: 0.8,
-          roughness: 0.2,
-        })}
-        position={[0, 1.6, -0.2]}
-      />
-      {/* Front Window */}
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={new THREE.BoxGeometry(2.4, 0.7, 0.1)}
-        material={new THREE.MeshPhysicalMaterial({
-          color: '#1A2A3A',
-          metalness: 0.0,
-          roughness: 0.1,
-          transmission: 0.9,
-          thickness: 0.5,
-          ior: 1.5,
-          transparent: true,
-          opacity: 0.3,
-        })}
-        position={[0, 1.6, 0.75]}
-      />
-      {/* Rear Window */}
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={new THREE.BoxGeometry(2.4, 0.7, 0.1)}
-        material={new THREE.MeshPhysicalMaterial({
-          color: '#1A2A3A',
-          metalness: 0.0,
-          roughness: 0.1,
-          transmission: 0.9,
-          thickness: 0.5,
-          ior: 1.5,
-          transparent: true,
-          opacity: 0.3,
-        })}
-        position={[0, 1.6, -1.15]}
-      />
-      {/* Wheels */}
-      {[-1.8, 1.8].map((x) =>
-        [-1.1, 1.1].map((z) => (
-          <Wheel key={`${x}-${z}`} position={[x, 0.35, z]} />
-        ))
-      )}
-      {/* Headlights */}
-      <mesh
-        geometry={new THREE.SphereGeometry(0.25, 16, 16)}
-        material={new THREE.MeshBasicMaterial({ color: '#FFFFE0', emissive: '#FFFFE0', emissiveIntensity: 1 })}
-        position={[-1.9, 0.6, 1.1]}
-      />
-      <mesh
-        geometry={new THREE.SphereGeometry(0.25, 16, 16)}
-        material={new THREE.MeshBasicMaterial({ color: '#FFFFE0', emissive: '#FFFFE0', emissiveIntensity: 1 })}
-        position={[1.9, 0.6, 1.1]}
-      />
-      {/* Taillights */}
-      <mesh
-        geometry={new THREE.BoxGeometry(0.4, 0.3, 0.1)}
-        material={new THREE.MeshBasicMaterial({ color: '#FF0000', emissive: '#FF0000', emissiveIntensity: 1 })}
-        position={[-1.9, 0.6, -1.1]}
-      />
-      <mesh
-        geometry={new THREE.BoxGeometry(0.4, 0.3, 0.1)}
-        material={new THREE.MeshBasicMaterial({ color: '#FF0000', emissive: '#FF0000', emissiveIntensity: 1 })}
-        position={[1.9, 0.6, -1.1]}
-      />
-    </group>
-  )
-}
-
-const Wheel = ({ position }) => {
-  return (
-    <group position={position}>
-      {/* Tire */}
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={new THREE.CylinderGeometry(0.4, 0.4, 0.25, 16)}
-        material={new THREE.MeshStandardMaterial({ color: '#1A1A1A', roughness: 0.9, metalness: 0.1 })}
-        rotation={[Math.PI / 2, 0, 0]}
-      />
-      {/* Rim */}
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={new THREE.CylinderGeometry(0.28, 0.28, 0.26, 16)}
-        material={new THREE.MeshStandardMaterial({ color: '#C0C0C0', roughness: 0.3, metalness: 0.9 })}
-        rotation={[Math.PI / 2, 0, 0]}
-      />
-    </group>
-  )
-}
-
-const FloatingParticles = () => {
-  const pointsRef = useRef(null)
-  const positions = new Float32Array(500 * 3)
-  for (let i = 0; i < 500 * 3; i++) {
-    positions[i] = (Math.random() - 0.5) * 20
-  }
-
-  useFrame(() => {
-    if (pointsRef.current) {
-      pointsRef.current.rotation.y += 0.0001
-      pointsRef.current.rotation.x += 0.00005
+  // Smooth interpolation for explode effect
+  useFrame((state, delta) => {
+    if (group.current) {
+      // Gentle floating animation
+      group.current.position.y = Math.sin(state.clock.elapsedTime * 1.5) * 0.05
     }
   })
 
+  const primaryColor =
+    car.make === 'Mahindra' ? '#C00000' :
+    car.make === 'Honda' ? '#E30613' :
+    car.make === 'Maruti Suzuki' ? '#8B7355' :
+    car.make === 'Land Rover' ? '#6B7A8D' :
+    car.make === 'Toyota' ? '#5D4E37' :
+    car.make === 'BMW' ? '#1E3A8A' :
+    car.make === 'Audi' ? '#0F3460' : '#0D1B2A'
+
   return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={500} itemSize={3} array={positions} />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.05}
-        color="#3B82F6"
-        transparent
-        opacity={0.6}
-        sizeAttenuation
-      />
-    </points>
+    <group ref={group}>
+      {/* Chassis / Floor */}
+      <mesh position={[0, 0.3, 0]}>
+        <boxGeometry args={[3.8, 0.2, 1.8]} />
+        <meshStandardMaterial color="#222" metalness={0.9} roughness={0.2} />
+      </mesh>
+
+      {/* Engine Block (Visible when exploded) */}
+      <group position={[-1.2 + explode * 0.8, 0.7, 0]}>
+        <mesh>
+          <boxGeometry args={[1.2, 0.8, 1.2]} />
+          <meshStandardMaterial color="#A3E635" metalness={0.9} roughness={0.1} />
+        </mesh>
+        {/* Engine details / cylinders */}
+        {[-0.3, 0.3].map((z, i) => (
+          <mesh key={i} position={[0, 0.5, z]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.2, 0.2, 0.6, 16]} />
+            <meshStandardMaterial color="#94A3B8" metalness={0.9} roughness={0.1} />
+          </mesh>
+        ))}
+        <Html position={[0, 1.2, 0]} center distanceFactor={8}>
+          <div className={`px-2 py-1 bg-black/80 text-lime-400 text-xs rounded border border-lime-500/55 whitespace-nowrap transition-opacity duration-300 ${explode > 0.1 ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none'}`}>
+            ⚙️ {car.engine}
+          </div>
+        </Html>
+      </group>
+
+      {/* Interior Cabin & Seats (Visible when exploded) */}
+      <group position={[0, 0.6 + explode * 0.4, 0]}>
+        {/* Seats */}
+        {[-0.3, 0.3].map((z, i) => (
+          <group key={i} position={[-0.2, 0.2, z]}>
+            <mesh position={[0, 0.2, 0]}>
+              <boxGeometry args={[0.6, 0.5, 0.5]} />
+              <meshStandardMaterial color="#334155" roughness={0.8} />
+            </mesh>
+            <mesh position={[-0.2, 0.6, 0]} rotation={[0, 0, -0.2]}>
+              <boxGeometry args={[0.15, 0.7, 0.45]} />
+              <meshStandardMaterial color="#334155" roughness={0.8} />
+            </mesh>
+          </group>
+        ))}
+        {/* Steering Wheel */}
+        <mesh position={[0.6, 0.6, 0.4]} rotation={[0.5, 0, 0]}>
+          <torusGeometry args={[0.15, 0.03, 16, 32]} />
+          <meshStandardMaterial color="#0F172A" metalness={0.8} />
+        </mesh>
+        <Html position={[0, 1.1, 0]} center distanceFactor={8}>
+          <div className={`px-2 py-1 bg-black/80 text-blue-400 text-xs rounded border border-blue-500/55 whitespace-nowrap transition-opacity duration-300 ${explode > 0.1 ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none'}`}>
+            🛋️ Luxury VR Cabin & Dashboard
+          </div>
+        </Html>
+      </group>
+
+      {/* Main Car Body (Lower) */}
+      <mesh position={[0, 0.7, 0]}>
+        <boxGeometry args={[4, 0.8, 1.9]} />
+        <meshStandardMaterial color={primaryColor} metalness={0.85} roughness={0.15} />
+      </mesh>
+
+      {/* Hood (Lifts up with explode) */}
+      <group position={[-1.2, 0.9, 0]} rotation={[0, 0, -explode * 0.5]}>
+        <mesh position={[0.6, 0, 0]}>
+          <boxGeometry args={[1.4, 0.2, 1.8]} />
+          <meshStandardMaterial color={primaryColor} metalness={0.85} roughness={0.15} />
+        </mesh>
+      </group>
+
+      {/* Roof (Lifts up with explode) */}
+      <group position={[0, 1.2 + explode * 1.2, -0.1 - explode * 0.5]}>
+        <mesh>
+          <boxGeometry args={[2.2, 0.7, 1.6]} />
+          <meshStandardMaterial color={primaryColor} metalness={0.85} roughness={0.15} />
+        </mesh>
+        {/* Windshield */}
+        <mesh position={[1.1, -0.2, 0]} rotation={[0, 0, -0.5]}>
+          <boxGeometry args={[0.1, 0.6, 1.5]} />
+          <meshPhysicalMaterial color="#93C5FD" transmission={0.9} opacity={0.4} transparent roughness={0.1} />
+        </mesh>
+      </group>
+
+      {/* Wheels */}
+      {[-1.4, 1.4].map((x) =>
+        [-1.05 - explode * 0.3, 1.05 + explode * 0.3].map((z, idx) => (
+          <Wheel key={`${x}-${idx}`} position={[x, 0.35, z]} />
+        ))
+      )}
+
+      {/* Headlights */}
+      <mesh position={[-1.95, 0.7, 0.7]}>
+        <sphereGeometry args={[0.15, 16, 16]} />
+        <meshBasicMaterial color="#FEF08A" />
+      </mesh>
+      <mesh position={[-1.95, 0.7, -0.7]}>
+        <sphereGeometry args={[0.15, 16, 16]} />
+        <meshBasicMaterial color="#FEF08A" />
+      </mesh>
+
+      {/* Taillights */}
+      <mesh position={[1.95, 0.7, 0.7]}>
+        <boxGeometry args={[0.1, 0.2, 0.4]} />
+        <meshBasicMaterial color="#EF4444" />
+      </mesh>
+      <mesh position={[1.95, 0.7, -0.7]}>
+        <boxGeometry args={[0.1, 0.2, 0.4]} />
+        <meshBasicMaterial color="#EF4444" />
+      </mesh>
+    </group>
   )
 }
 
-const CarScene = ({ car }) => {
-  const { camera } = useThree()
-
-  return (
-    <>
-      <Environment preset="city" background={false} />
-      <Stage
-        contactShadowOpacity={0.4}
-        shadows
-        intensity={1}
-        environment="city"
-        preset="studio"
-        grid={false}
-      >
-        <CarModel car={car} />
-      </Stage>
-      <FloatingParticles />
-      <ContactShadows opacity={0.3} scale={10} />
-    </>
-  )
-}
+const Wheel = ({ position }) => (
+  <group position={position}>
+    <mesh rotation={[Math.PI / 2, 0, 0]}>
+      <cylinderGeometry args={[0.38, 0.38, 0.25, 24]} />
+      <meshStandardMaterial color="#111" roughness={0.9} />
+    </mesh>
+    <mesh rotation={[Math.PI / 2, 0, 0]}>
+      <cylinderGeometry args={[0.24, 0.24, 0.27, 24]} />
+      <meshStandardMaterial color="#E2E8F0" metalness={0.9} roughness={0.2} />
+    </mesh>
+  </group>
+)
 
 export default function CarViewer({ car, onClose }) {
+  const [explode, setExplode] = useState(0)
+
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full bg-gradient-to-b from-gray-900 via-black to-gray-950 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
       <Canvas
-        camera={{ position: [0, 2, 6], fov: 45 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        className="w-full h-full rounded-xl"
+        camera={{ position: [5, 3, 5], fov: 50 }}
+        gl={{ antialias: true, alpha: true }}
+        className="w-full h-full"
       >
-        <CarScene car={car} />
-        <OrbitControls
-          enablePan={true}
-          enableZoom={true}
-          enableRotate={true}
-          minDistance={3}
-          maxDistance={15}
-          autoRotate={true}
-          autoRotateSpeed={0.5}
-        />
-        <CameraShake intensity={0.05} />
+        <color attach="background" args={['#050505']} />
+        <ambientLight intensity={1.5} />
+        <directionalLight position={[10, 20, 10]} intensity={2.5} castShadow />
+        <pointLight position={[-10, -10, -10]} intensity={1} />
+        <Environment preset="city" />
+
+        <CarModel car={car} explode={explode} />
+
+        <ContactShadows position={[0, -0.01, 0]} opacity={0.6} scale={15} blur={2.5} far={4} />
+        <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} minDistance={3} maxDistance={12} />
+        <CameraShake intensity={0.02} />
       </Canvas>
 
-      {/* Info Panel */}
-      <Html className="absolute bottom-0 left-0 right-0 p-6 pointer-events-none">
-        <div className="max-w-4xl mx-auto pointer-events-auto">
-          <div className="bg-secondary/80 backdrop-blur-lg rounded-2xl border border-white/10 p-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div>
-                <h2 className="text-2xl font-bold bg-gradient-to-r from-accent to-gold bg-clip-text text-transparent">
-                  {car.make} {car.model}
-                </h2>
-                <p className="text-gray-400">{car.color}</p>
-              </div>
-              <div>
-                <h3 className="text-sm text-gray-500 uppercase tracking-wider mb-2">Price</h3>
-                <p className="text-xl font-semibold text-white">{car.price}</p>
-              </div>
-              <div>
-                <h3 className="text-sm text-gray-500 uppercase tracking-wider mb-2">Mileage</h3>
-                <p className="text-xl font-semibold text-white">{car.mileage}</p>
-              </div>
-              <div>
-                <h3 className="text-sm text-gray-500 uppercase tracking-wider mb-2">Engine</h3>
-                <p className="text-xl font-semibold text-white">{car.engine}</p>
-              </div>
-            </div>
+      {/* Exploded View VR Control Bar */}
+      <div className="absolute top-6 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-md px-6 py-3 rounded-2xl border border-white/20 flex items-center gap-4 shadow-xl z-30">
+        <span className="text-sm font-semibold text-accent flex items-center gap-2">
+          🔭 VR X-Ray Exploded View:
+        </span>
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value={explode}
+          onChange={(e) => setExplode(parseFloat(e.target.value))}
+          className="w-48 accent-accent cursor-pointer"
+        />
+        <span className="text-xs text-gray-300 font-mono w-10">
+          {Math.round(explode * 100)}%
+        </span>
+      </div>
 
-            <div className="mt-6 pt-6 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div>
-                <span className="text-xs text-gray-500 block mb-1">Power</span>
-                <span className="text-lg font-medium text-white">{car.stats.power}</span>
-              </div>
-              <div>
-                <span className="text-xs text-gray-500 block mb-1">Torque</span>
-                <span className="text-lg font-medium text-white">{car.stats.torque}</span>
-              </div>
-              <div>
-                <span className="text-xs text-gray-500 block mb-1">Transmission</span>
-                <span className="text-lg font-medium text-white">{car.stats.transmission}</span>
-              </div>
-              <div>
-                <span className="text-xs text-gray-500 block mb-1">Fuel Type</span>
-                <span className="text-lg font-medium text-white">{car.stats.fuelType}</span>
-              </div>
-            </div>
+      {/* Close Button */}
+      <button
+        onClick={onClose}
+        className="absolute top-6 right-6 z-40 p-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors border border-white/20 text-white"
+      >
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
 
-            <div className="mt-6 flex gap-4">
-              <button className="px-6 py-3 bg-accent hover:bg-blue-600 text-white font-medium rounded-lg transition-colors">
-                Book Test Drive
-              </button>
-              <button className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-medium rounded-lg transition-colors border border-white/20">
-                Compare
-              </button>
-              <button className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-medium rounded-lg transition-colors border border-white/20">
-                Share
-              </button>
+      {/* Car Info Panel */}
+      <div className="absolute bottom-6 left-6 right-6 pointer-events-none z-30">
+        <div className="max-w-4xl mx-auto pointer-events-auto bg-black/80 backdrop-blur-xl rounded-2xl border border-white/15 p-6 shadow-2xl">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+            <div>
+              <h2 className="text-2xl font-bold bg-gradient-to-r from-accent to-gold bg-clip-text text-transparent">
+                {car.make} {car.model}
+              </h2>
+              <p className="text-gray-400 text-sm mt-1">{car.color} • {car.category}</p>
+            </div>
+            <div>
+              <span className="text-xs text-gray-500 uppercase tracking-wider block mb-1">Price</span>
+              <span className="text-xl font-bold text-white">{car.price}</span>
+            </div>
+            <div>
+              <span className="text-xs text-gray-500 uppercase tracking-wider block mb-1">Engine</span>
+              <span className="text-lg font-semibold text-white">{car.engine}</span>
+            </div>
+            <div>
+              <span className="text-xs text-gray-500 uppercase tracking-wider block mb-1">Mileage</span>
+              <span className="text-lg font-semibold text-white">{car.mileage}</span>
+            </div>
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <span className="text-xs text-gray-500 block">Power</span>
+              <span className="text-base font-semibold text-white">{car.stats.power}</span>
+            </div>
+            <div>
+              <span className="text-xs text-gray-500 block">Torque</span>
+              <span className="text-base font-semibold text-white">{car.stats.torque}</span>
+            </div>
+            <div>
+              <span className="text-xs text-gray-500 block">Transmission</span>
+              <span className="text-base font-semibold text-white">{car.stats.transmission}</span>
+            </div>
+            <div>
+              <span className="text-xs text-gray-500 block">Fuel Type</span>
+              <span className="text-base font-semibold text-white">{car.stats.fuelType}</span>
             </div>
           </div>
         </div>
-      </Html>
-
-      {/* Close Button */}
-      <Html className="absolute top-4 right-4 pointer-events-none">
-        <button
-          onClick={onClose}
-          className="pointer-events-auto p-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors border border-white/20"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </Html>
-
-      {/* Controls Hint */}
-      <Html className="absolute bottom-4 left-4 pointer-events-none">
-        <div className="bg-white/10 backdrop-blur-lg rounded-lg p-3 border border-white/20 text-sm text-gray-300">
-          <p>🖱️ Drag to rotate</p>
-          <p>🔍 Scroll to zoom</p>
-          <p>🤚 Right-click + drag to pan</p>
-        </div>
-      </Html>
+      </div>
     </div>
   )
 }

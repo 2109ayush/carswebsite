@@ -8,6 +8,7 @@ export const IndianCarsData = [
     engine: '2.2L mHawk Turbo Diesel',
     color: 'Red Rage',
     category: 'Indian',
+    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
     stats: {
       power: '130 bhp',
       torque: '300 Nm',
@@ -24,6 +25,7 @@ export const IndianCarsData = [
     engine: '1.5L i-VTEC Petrol',
     color: 'Radiant Red Metallic',
     category: 'Indian',
+    image: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=800&q=80',
     stats: {
       power: '119 bhp',
       torque: '145 Nm',
@@ -40,6 +42,7 @@ export const IndianCarsData = [
     engine: '1.5L K15C DualJet',
     color: 'Brave Khaki',
     category: 'Indian',
+    image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80',
     stats: {
       power: '102 bhp',
       torque: '137 Nm',
@@ -56,6 +59,7 @@ export const IndianCarsData = [
     engine: '2.0L Petrol / Diesel',
     color: 'Zadar Grey',
     category: 'Premium',
+    image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80',
     stats: {
       power: '247 bhp',
       torque: '365 Nm',
@@ -72,6 +76,7 @@ export const IndianCarsData = [
     engine: '2.8L Diesel',
     color: 'Phantom Brown',
     category: 'Premium',
+    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80',
     stats: {
       power: '201 bhp',
       torque: '500 Nm',
@@ -88,6 +93,7 @@ export const IndianCarsData = [
     engine: '3.0L Turbo Inline-6',
     color: 'Phonic Blue',
     category: 'Luxury',
+    image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80',
     stats: {
       power: '375 bhp',
       torque: '520 Nm',
@@ -104,6 +110,7 @@ export const IndianCarsData = [
     engine: '3.0L V6 TFSI',
     color: 'Navarra Blue',
     category: 'Luxury',
+    image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80',
     stats: {
       power: '335 bhp',
       torque: '500 Nm',
@@ -120,6 +127,7 @@ export const IndianCarsData = [
     engine: '2.0L / 3.0L Turbo',
     color: 'Obsidian Black',
     category: 'Luxury',
+    image: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80',
     stats: {
       power: '265 - 362 bhp',
       torque: '550 - 700 Nm',
